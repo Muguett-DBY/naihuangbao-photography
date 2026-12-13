@@ -22,6 +22,13 @@ updates:
           - "minor"
           - "patch"
     ignore:
+      # Review the exact workerd install script alongside each Wrangler upgrade.
+      # Only routine version bumps are manual. Security updates still apply.
+      - dependency-name: "wrangler"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       # Three.js uses 0.x releases; each minor can contain breaking renderer changes.
       - dependency-name: "three"
         update-types:
